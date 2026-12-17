@@ -1,168 +1,132 @@
-# Multi-Intent Classification using NLP
+# Customer Support Data Processing and Intent Classification
 
-A Natural Language Processing (NLP) project that identifies multiple intents from a single customer-support message using multi-label text classification.
+A Python-based data processing and NLP project that analyses customer-support records, performs exploratory data analysis and text preprocessing, and classifies customer queries into relevant intent categories using machine learning.
 
-## Overview
+The project focuses on preparing structured text data for analysis and modelling through data profiling, quality checks, transformation, and feature extraction.
 
-In customer-support systems, users may express more than one requirement in a single message. Traditional single-label classification systems are limited to predicting one intent, which can result in incomplete understanding of user requests.
+## Project Overview
 
-This project explores a multi-label classification approach to identify one or more intents from customer-support instructions.
+Customer-support datasets contain large volumes of textual information that need to be processed and analysed before useful insights can be extracted.
 
-The model uses TF-IDF feature extraction and a One-vs-Rest Logistic Regression classifier to predict the relevant intents.
+This project uses Python and Pandas to examine and prepare customer-support records, followed by an NLP-based classification approach to identify the intent behind customer queries.
 
-## Objectives
+**Dataset size:** 26,872 records  
+**Categories:** 11  
+**Distinct intent labels:** 27
 
-- Understand and analyse customer-support text data.
-- Perform data profiling and preprocessing.
-- Prepare text features for machine learning.
-- Convert intent labels into a multi-label representation.
-- Train a classification model to predict multiple intents.
-- Evaluate model performance using multi-label classification metrics.
+## Tech Stack
 
-## Dataset
-
-The project uses a customer-support dataset containing **26,872 records** and five columns:
-
-| Column | Description |
-|---|---|
-| `flags` | Dataset flags associated with records |
-| `instruction` | Customer's message or request |
-| `category` | Broad customer-support category |
-| `intent` | Intent label or labels |
-| `response` | Corresponding support response |
-
-The dataset contains 27 distinct intent labels and 11 categories.
-
-**Note:** The dataset file is not included in this repository. You need to provide `customer_support_dataset.csv` separately before running the notebook.
-
-## Technologies Used
-
-- **Python** – Main programming language
-- **Pandas** – Data loading, profiling, and manipulation
-- **NumPy** – Numerical operations
-- **Scikit-learn** – Feature extraction, label encoding, model training, and evaluation
-- **NLTK-related text tools / TextBlob and Autocorrect** – Text-processing utilities used in the notebook
-- **Matplotlib and Seaborn** – Data visualization
-- **Jupyter Notebook / Google Colab** – Development environment
+- **Programming Language:** Python
+- **Data Processing:** Pandas, NumPy
+- **Data Analysis:** Exploratory Data Analysis, Data Profiling
+- **Text Processing:** Python Regular Expressions
+- **Feature Extraction:** TF-IDF
+- **Machine Learning:** Scikit-learn, Logistic Regression
+- **Development Environment:** Jupyter Notebook
 
 ## Project Workflow
 
+The project follows these major stages:
+
 ### 1. Data Loading and Exploration
-
 - Loaded the customer-support dataset using Pandas.
-- Examined dataset dimensions, column types, and descriptive statistics.
+- Examined dataset dimensions, columns, and data types.
 - Analysed category and intent distributions.
-- Checked for missing values.
+- Explored text records to understand the dataset structure.
 
-### 2. Data Preprocessing
+### 2. Data Profiling and Quality Checks
+- Checked for missing values across dataset columns.
+- Examined unique values and category distributions.
+- Analysed the structure and consistency of customer-support records.
+- Used descriptive statistics and exploratory analysis to understand the data.
 
-- Normalized intent labels.
-- Cleaned text by converting it to lowercase.
-- Removed non-alphabetic characters and unnecessary whitespace.
-- Prepared intent labels as lists for multi-label classification.
+### 3. Data Preprocessing and Transformation
+- Converted text into lowercase.
+- Removed unwanted characters using regular expressions.
+- Standardised whitespace and prepared text for further processing.
+- Prepared intent labels for machine learning.
 
-### 3. Feature Extraction
+### 4. Feature Engineering
+- Applied TF-IDF (Term Frequency-Inverse Document Frequency) to convert text into numerical features.
+- Configured feature extraction with a maximum of 3,000 features and unigram/bigram combinations.
 
-Used `TfidfVectorizer` to convert text instructions into numerical features.
-
-Configuration:
-- Maximum features: 3,000
-- N-gram range: (1, 2)
-
-### 4. Multi-Label Encoding
-
-Used `MultiLabelBinarizer` to transform intent lists into a binary label matrix, allowing each record to be associated with multiple intent labels.
-
-### 5. Model Training
-
-Implemented a One-vs-Rest classification strategy with Logistic Regression.
-
-- Classifier: Logistic Regression
-- Strategy: One-vs-Rest
-- Maximum iterations: 1,000
-- Train-test split: 80:20
-- Random state: 42
+### 5. Model Development
+- Implemented Logistic Regression using Scikit-learn.
+- Used One-vs-Rest classification in the existing notebook.
+- Split the dataset into training and testing subsets.
 
 ### 6. Model Evaluation
-
-Evaluated the model using:
+The notebook includes evaluation using:
 - Hamming Loss
-- Micro F1-score
-- Macro F1-score
-- Subset Accuracy (Exact Match)
-- Classification Report
+- Micro F1 Score
+- Macro F1 Score
+- Subset Accuracy
 
-## Results
+The saved notebook outputs report approximately 97.99% Micro F1, 98.00% Macro F1, and 96.50% Subset Accuracy. These are the existing notebook results and should be treated as preliminary until the data leakage and classification formulation issues are corrected and the model is rerun.
 
-The notebook reports the following evaluation results:
+## Repository Structure
 
-| Metric | Result |
-|---|---:|
-| Hamming Loss | 0.00150 |
-| Micro F1-score | 97.99% |
-| Macro F1-score | 98.00% |
-| Subset Accuracy | 96.50% |
+```text
+Multi-Intent-Classification/
+│
+├── Multi-Intent-Classification.ipynb
+├── README.md
+└── dataset/
+    └── customer_support_data.csv
+```
 
-These are the results recorded in the notebook's evaluation output. They reflect the notebook's train-test split and should not be interpreted as a guarantee of performance on unseen real-world data.
+*Note: Adjust the filenames and folder structure above to match the actual files in the repository. The dataset folder is illustrative if the dataset is not committed.*
 
-## How to Run
+## How to Run the Project
 
-### Option 1: Google Colab
-
-1. Open the project notebook in Google Colab.
-2. Upload `customer_support_dataset.csv` when prompted.
-3. Run the notebook cells in sequence.
-4. Review the preprocessing, training, and evaluation outputs.
-
-### Option 2: Run Locally
-
-Clone the repository:
+1. Clone the repository:
 
 ```bash
 git clone https://github.com/Tanushree162004/Multi-Intent-Classification.git
+```
+
+2. Navigate to the project directory:
+
+```bash
 cd Multi-Intent-Classification
 ```
 
-Create and activate a virtual environment:
+3. Install the required libraries:
 
 ```bash
-python -m venv venv
+pip install pandas numpy matplotlib seaborn scikit-learn jupyter
 ```
 
-On Windows:
-
-```bash
-venv\Scripts\activate
-```
-
-Install the main project dependencies:
-
-```bash
-pip install pandas numpy scikit-learn matplotlib seaborn jupyter beautifulsoup4 textblob autocorrect
-```
-
-Launch Jupyter Notebook:
+4. Launch Jupyter Notebook:
 
 ```bash
 jupyter notebook
 ```
 
-Open the notebook, place `customer_support_dataset.csv` in the expected working directory, and execute the cells.
+5. Open the project notebook and run the cells.
 
-## Applications
-
-- Customer-support automation
-- Conversational AI systems
-- Virtual assistants
-- Intent detection and routing
-- Multi-intent query understanding
+Ensure the dataset is available at the file path referenced in the notebook.
 
 ## Future Improvements
 
-- Experiment with additional machine learning and transformer-based models.
-- Improve generalization through cross-validation and more diverse test data.
-- Build an interactive interface for testing user messages.
-- Package the trained model for integration with a chatbot or customer-support application.
+The following enhancements are planned to make the project more suitable for data engineering applications:
+
+- Build a reusable data ingestion process for loading source datasets.
+- Implement automated data validation for missing values, duplicates, invalid records, and schema consistency.
+- Develop modular data transformation functions.
+- Store processed records in PostgreSQL or MySQL.
+- Build an end-to-end ETL workflow for extracting, transforming, and loading data.
+- Automate recurring data processing tasks.
+- Improve model evaluation by preventing data leakage and validating the classification approach.
+
+## Key Learning Outcomes
+
+- Working with structured datasets using Python and Pandas.
+- Performing data profiling and exploratory data analysis.
+- Applying data preprocessing and transformation techniques.
+- Converting textual data into numerical features.
+- Developing and evaluating machine learning classification models.
+- Understanding the importance of data quality before downstream analysis.
 
 ## Author
 
@@ -170,7 +134,3 @@ Open the notebook, place `customer_support_dataset.csv` in the expected working 
 
 - GitHub: https://github.com/Tanushree162004
 - LinkedIn: https://www.linkedin.com/in/tanushree1604
-
----
-
-If you find this project useful, feel free to explore the repository and its implementation.
