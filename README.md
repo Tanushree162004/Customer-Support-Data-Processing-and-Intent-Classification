@@ -128,9 +128,3 @@ The following enhancements are planned to make the project more suitable for dat
 - Developing and evaluating machine learning classification models.
 - Understanding the importance of data quality before downstream analysis.
 
-## Author
-
-**Tanushree Rawat**
-
-- GitHub: https://github.com/Tanushree162004
-- LinkedIn: https://www.linkedin.com/in/tanushree1604
